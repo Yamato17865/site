@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Системное администрирование | Проф-IT</title>
+    <!-- Font Awesome для иконок (опционально, но красиво) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0b0f16;
+            color: #e0e0e0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Навигация */
+        header {
+            background: #141b24;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2a3745;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #66c0f0;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ffaa5e;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #c0d0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a:hover {
+            color: #66c0f0;
+        }
+
+        /* Герой (Hero) секция */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(145deg, #0f1722 0%, #1b2635 100%);
+            border-bottom: 1px solid #2e3c4f;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #b0d4f0, #ffc8a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #aab9cc;
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2e7eb0;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 8px 15px rgba(0, 120, 210, 0.3);
+        }
+
+        .btn:hover {
+            background: #4095cf;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0, 150, 255, 0.4);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffaa5e;
+        }
+
+        .stat-desc {
+            color: #7f95b0;
+            font-size: 0.9rem;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+            border: 1px solid #3a4b5e;
+        }
+
+        /* Секции общие */
+        .section {
+            padding: 5rem 0;
+            border-bottom: 1px solid #1f2a36;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #e0edff;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #66c0f0;
+            margin: 0.7rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Карточки задач */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #141e2a;
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #2a3a4a;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0, 160, 255, 0.15);
+            border-color: #3d5a75;
+        }
+
+        .card i {
+            font-size: 2.8rem;
+            color: #66c0f0;
+            margin-bottom: 1.2rem;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            color: #ffdbb5;
+        }
+
+        .card p {
+            color: #a0b5cc;
+            font-size: 0.95rem;
+        }
+
+        /* Инструменты (технологии) */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .tool-item {
+            background: #1d2a37;
+            padding: 1.2rem 0.5rem;
+            width: 100%;
+            text-align: center;
+            border-radius: 48px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border: 1px solid #385066;
+            color: #d0e2f5;
+            transition: 0.2s;
+            box-shadow: 0 5px 0 #0e151f;
+        }
+
+        .tool-item:hover {
+            background: #2b3f55;
+            border-color: #66c0f0;
+            transform: scale(1.02);
+        }
+
+        .tool-item i {
+            margin-right: 8px;
+            color: #ffaa5e;
+        }
+
+        /* Блог / советы */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: #16212e;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #2d4055;
+            transition: 0.3s;
+        }
+
+        .article-card:hover {
+            border-color: #5f8ab6;
+        }
+
+        .article-img {
+            height: 180px;
+            background: #2c4055;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f9fc0;
+            font-size: 1.1rem;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-content h4 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #ffcf9a;
+        }
+
+        .article-content p {
+            color: #a5bbd5;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            color: #66c0f0;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .read-more:hover {
+            color: #ffaa5e;
+        }
+
+        /* Контакты */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: #1a2533;
+            padding: 2rem;
+            border-radius: 24px;
+            border: 1px solid #31475f;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: #ffdbb5;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-detail i {
+            font-size: 1.8rem;
+            color: #66c0f0;
+            width: 40px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            background: #1f2d3d;
+            border: 1px solid #3b5068;
+            padding: 1rem;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #66c0f0;
+            box-shadow: 0 0 0 3px rgba(102, 192, 240, 0.2);
+        }
+
+        .contact-form button {
+            align-self: flex-start;
+        }
+
+        footer {
+            background: #0a111a;
+            padding: 2rem 0;
+            text-align: center;
+            color: #5f7694;
+            border-top: 1px solid #1c2b3c;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content p {
+                max-width: 100%;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none; /* упрощаем: в мобильной версии можно заменить на "меню" но для демки оставим так */
+            }
+
+            .logo {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-bar">
+            <div class="logo">Sys<span>Admin</span>.pro</div>
+            <div class="nav-links">
+                <a href="#home">Главная</a>
+                <a href="#tasks">Задачи</a>
+                <a href="#tools">Инструменты</a>
+                <a href="#blog">Блог</a>
+                <a href="#contact">Контакты</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Надёжная IT-инфраструктура — наша работа</h1>
+                <p>Проектируем, внедряем и сопровождаем серверные решения, сети, виртуализацию и облака. Системное администрирование высокого уровня.</p>
+                <a href="#contact" class="btn">Обсудить проект</a>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-desc">лет опыта</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-desc">серверов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-desc">uptime</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Изображение-заглушка, можно заменить на реальное -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23223548'/%3E%3Ctext x='50' y='200' font-family='Arial' font-size='24' fill='%23aaccff'%3EСерверная и сетевя архитектура%3C/text%3E%3C/svg%3E" alt="Server room concept">
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="tasks">
+        <div class="container">
+            <h2 class="section-title">Ключевые задачи администрирования</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <i class="fas fa-server"></i>
+                    <h3>Администрирование серверов</h3>
+                    <p>Linux (Ubuntu, CentOS, RedHat) и Windows Server. Настройка, оптимизация, обновления и мониторинг.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>Сетевая инфраструктура</h3>
+                    <p>Проектирование и поддержка LAN/WAN, VLAN, VPN, маршрутизация, коммутаторы и межсетевые экраны.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-database"></i>
+                    <h3>Базы данных и резервирование</h3>
+                    <p>MySQL, PostgreSQL,备份, репликация, а также надёжное резервное копирование и восстановление.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Безопасность и мониторинг</h3>
+                    <p>IDS/IPS, анализ логов, защита от DDoS, Nagios, Zabbix, Prometheus + Grafana.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="tools">
+        <div class="container">
+            <h2 class="section-title">Инструменты, с которыми мы работаем</h2>
+            <div class="tools-grid">
+                <div class="tool-item"><i class="fab fa-linux"></i> Linux</div>
+                <div class="tool-item"><i class="fas fa-code"></i> Ansible</div>
+                <div class="tool-item"><i class="fas fa-docker"></i> Docker</div>
+                <div class="tool-item"><i class="fas fa-cloud"></i> K8s</div>
+                <div class="tool-item"><i class="fas fa-git-alt"></i> Git</div>
+                <div class="tool-item"><i class="fas fa-chart-line"></i> Zabbix</div>
+                <div class="tool-item"><i class="fas fa-database"></i> PostgreSQL</div>
+                <div class="tool-item"><i class="fas fa-fire"></i> iptables</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="blog">
+        <div class="container">
+            <h2 class="section-title">Полезные материалы</h2>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="article-img"><i class="fas fa-terminal fa-3x"></i></div>
+                    <div class="article-content">
+                        <h4>10 советов по оптимизации Linux</h4>
+                        <p>Настройка ядра, управление памятью, I/O планировщики и лучшие практики для высокой нагрузки.</p>
+                        <a href="#" class="read-more">Читать <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-img"><i class="fas fa-shield-virus fa-3x"></i></div>
+                    <div class="article-content">
+                        <h4>Защита сервера: базовые шаги</h4>
+                        <p>SSH-ключи, fail2ban, обновления, снижение поверхности атаки — что должен сделать каждый админ.</p>
+                        <a href="#" class="read-more">Читать <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-img"><i class="fas fa-cubes fa-3x"></i></div>
+                    <div class="article-content">
+                        <h4>Docker для Production</h4>
+                        <p>Оркестрация, безопасность контейнеров, сети и volumes — переходим на контейнеры правильно.</p>
+                        <a href="#" class="read-more">Читать <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Контакты</h3>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <span>admin@sysadmin.pro</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+7 (495) 123-45-67</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Москва, ул. Программная, д. 42</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 аварийная поддержка</span>
+                    </div>
+                </div>
+                <div>
+                    <form class="contact-form">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="email" placeholder="Email" required>
+                        <textarea rows="5" placeholder="Опишите задачу..."></textarea>
+                        <button type="submit" class="btn">Отправить сообщение</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 SysAdmin.pro — системное администрирование высокого уровня. Все права защищены.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">DevOps, автоматизация, надёжность и безопасность</p>
+        </div>
+    </footer>
+
+    <!-- Плавный скролл для якорей (простой JS) -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
